@@ -29,9 +29,22 @@
 
 /* Contact form field layout: additions only; existing site styling is preserved. */
 .contact-form .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.contact-form input[type="submit"]{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
 .contact-form label span{color:#b77e00}
 @media(max-width:680px){.contact-form .field-row{grid-template-columns:1fr}}
+
+/* HubSpot embedded form styling: align generated fields with the Sellers Pilot contact card. */
+#sellerspilot-hubspot-form .hs-form{font-family:'DM Sans',Arial,sans-serif}
+#sellerspilot-hubspot-form .hs-form fieldset{max-width:100%!important}
+#sellerspilot-hubspot-form .hs-form .hs-form-field{margin:0 0 14px}
+#sellerspilot-hubspot-form .hs-form label{display:block;font-size:.82rem;font-weight:800;margin:0 0 6px;color:var(--ink)}
+#sellerspilot-hubspot-form .hs-form .input{margin-right:0!important}
+#sellerspilot-hubspot-form .hs-form input:not([type=checkbox]):not([type=radio]),#sellerspilot-hubspot-form .hs-form select,#sellerspilot-hubspot-form .hs-form textarea{width:100%!important;max-width:100%;padding:13px 14px;border:1px solid #dce4da;border-radius:11px;font:inherit;color:var(--ink);background:#fff;box-sizing:border-box}
+#sellerspilot-hubspot-form .hs-form textarea{min-height:120px}
+#sellerspilot-hubspot-form .hs-form .hs-button{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border:1px solid transparent;border-radius:999px;background:var(--yellow);color:#1d291e;font:inherit;font-weight:800;cursor:pointer}
+#sellerspilot-hubspot-form .hs-error-msgs{color:#b42318;font-size:.78rem}
+#sellerspilot-hubspot-form .hs-form .hs-richtext{font-size:.82rem}
+.hubspot-success{margin-top:16px;padding:18px;border:1px solid #b8d7b7;border-radius:14px;background:#edf7ec;color:#244b2b;font-weight:600}
+
 </style>
 </head>
 <body>
@@ -135,18 +148,10 @@
 <a class="contact-row" href="mailto:sellerspilot@gmail.com"><div class="iconbox">✉</div><div><strong>sellerspilot@gmail.com</strong><small>Email your enquiry</small></div></a>
 <div class="contact-row"><div class="iconbox">⌖</div><div><strong>India</strong><small>Remote support for Amazon sellers</small></div></div>
 </div></div>
-<form class="contact-form" id="contactForm"><h3>Send an Enquiry</h3><p>Tell us about your Amazon business and the support you are looking for.</p>
-<div class="field"><label for="fullName">Full Name <span aria-hidden="true">*</span></label><input id="fullName" name="fullName" autocomplete="name" required placeholder="Enter your full name"></div>
-<div class="field"><label for="businessEmail">Business Email <span aria-hidden="true">*</span></label><input id="businessEmail" name="businessEmail" type="email" autocomplete="email" required placeholder="you@company.com"></div>
-<div class="field"><label for="whatsapp">WhatsApp Number <span aria-hidden="true">*</span></label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" required placeholder="Include country code, e.g. +91 98765 43210"></div>
-<div class="field"><label for="brandName">Company Name / Brand Name</label><input id="brandName" name="brandName" autocomplete="organization" placeholder="Enter your company or brand name"></div>
-<div class="field"><label for="service">Which Amazon service do you need? <span aria-hidden="true">*</span></label><select id="service" name="service" required><option value="" selected disabled>Select a service</option><option>Amazon Marketplace Consultancy</option><option>Amazon Cataloguing & Listing Optimization</option><option>Amazon Advertising & PPC Management</option><option>A+ Content & Brand Store Design</option><option>Amazon Operations Management</option><option>Multiple Services</option><option>Not Sure – Need Guidance</option></select></div>
-<div class="field"><label for="sellerStatus">Are you currently an Amazon seller? <span aria-hidden="true">*</span></label><select id="sellerStatus" name="sellerStatus" required><option value="" selected disabled>Select your seller status</option><option>Existing Amazon Seller</option><option>New Seller</option><option>Planning to Start</option></select></div>
-<div class="field"><label for="marketplace">Which Amazon marketplace are you targeting?</label><select id="marketplace" name="marketplace"><option value="" selected>Select marketplace</option><option>India</option><option>United States</option><option>United Kingdom</option><option>United Arab Emirates</option><option>Canada</option><option>Australia</option><option>Germany</option><option>France</option><option>Italy</option><option>Spain</option><option>Japan</option><option>Saudi Arabia</option><option>Mexico</option><option>Singapore</option><option>Other / Multiple Marketplaces</option></select></div>
-<div class="field"><label for="category">Product Category</label><select id="category" name="category"><option value="" selected>Select your product category</option><option>Amazon Devices & Accessories</option><option>Appliances</option><option>Arts, Crafts & Sewing</option><option>Automotive</option><option>Baby Products</option><option>Beauty & Personal Care</option><option>Books</option><option>Clothing, Shoes & Accessories</option><option>Computers & Accessories</option><option>Electronics</option><option>Grocery & Gourmet Food</option><option>Health & Household</option><option>Home & Kitchen</option><option>Industrial & Scientific</option><option>Jewellery</option><option>Kitchen & Dining</option><option>Luggage & Travel Accessories</option><option>Musical Instruments</option><option>Office Products</option><option>Pet Supplies</option><option>Sports & Outdoors</option><option>Tools & Home Improvement</option><option>Toys & Games</option><option>Video Games</option><option>Watches</option><option>Other / Multiple Categories</option></select></div>
-<div class="field"><label for="message">Tell Us About Your Requirements <span aria-hidden="true">*</span></label><textarea id="message" name="message" required placeholder="Tell us about your products, current challenges, goals and the support you need..."></textarea></div>
-<input class="btn btn-primary" type="submit" value="Submit Enquiry →"><p class="form-note">Your enquiry is collected in HubSpot when Non-HubSpot Forms collection is enabled in your HubSpot account. No email application will open.</p>
-</form></div></section>
+<div class="contact-form" id="sellerspilot-contact-card"><h3>Send an Enquiry</h3><p>Tell us about your Amazon business and the support you are looking for.</p>
+<div id="sellerspilot-hubspot-form"></div>
+<div id="sellerspilot-form-success" class="hubspot-success" role="status" aria-live="polite" hidden><strong>Thank you for your enquiry!</strong><br> Your details have been submitted successfully. I’ll get in touch with you soon.</div>
+</div></div></section>
 
 <section class="section privacy" id="privacy"><div class="container"><div class="section-head"><span class="eyebrow">Privacy</span><h2>Your Information Matters</h2><p>A brief overview of how enquiry information is handled.</p></div><div class="privacy-box"><p><b>Information you provide:</b> When you contact Sellers Pilot by email, phone or WhatsApp, you may share your name, contact details, business information and project requirements.</p><p><b>How it is used:</b> Information is used to respond to enquiries, discuss requested services, communicate about potential or active work and maintain relevant business records.</p><p><b>Sharing and security:</b> Personal information is not intentionally sold. Information may be handled by the communication providers you choose to use. Reasonable care should be taken when sharing account credentials or confidential business information; never send passwords by email or message.</p><p><b>Your choices:</b> You may contact Sellers Pilot to ask about information you have shared or request correction or deletion where applicable, subject to legitimate record-keeping and legal obligations.</p><p><b>Updates:</b> This summary should be reviewed and expanded to reflect the actual tools, analytics, cookies, forms and data practices used on the live website before publication.</p></div></div></section>
 </main>
@@ -158,9 +163,26 @@ menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('show
 navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('show');menuBtn.setAttribute('aria-expanded','false');}));
 document.querySelectorAll('.faq-q').forEach(btn=>btn.addEventListener('click',()=>btn.parentElement.classList.toggle('open')));
 document.getElementById('year').textContent=new Date().getFullYear();
-/* HubSpot Non-HubSpot Forms captures this static HTML form. Do not attach a custom submit handler here. */
 </script>
   <!-- Start of HubSpot Embed Code -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/248603236.js"></script>
 <!-- End of HubSpot Embed Code -->
+
+<!-- Sellers Pilot HubSpot Form -->
+<script charset="utf-8" type="text/javascript" src="https://js-na2.hsforms.net/forms/embed/v2.js"></script>
+<script>
+  hbspt.forms.create({
+    portalId: "248603236",
+    formId: "c78d4044-e093-4904-97fa-ea6af94ac97f",
+    region: "na2",
+    target: "#sellerspilot-hubspot-form",
+    onFormSubmitted: function () {
+      var success = document.getElementById('sellerspilot-form-success');
+      if (success) success.hidden = false;
+      var formMount = document.getElementById('sellerspilot-hubspot-form');
+      if (formMount) formMount.style.display = 'none';
+    }
+  });
+</script>
+
 </body></html>
