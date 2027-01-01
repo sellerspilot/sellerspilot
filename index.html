@@ -32,10 +32,9 @@
 .contact-form label span{color:#b77e00}
 @media(max-width:680px){.contact-form .field-row{grid-template-columns:1fr}}
 
-/* Google Forms embed: responsive within the existing contact card. */
-.google-form-embed{min-width:0;overflow:hidden}
-.google-form-frame{width:100%;max-width:100%;overflow:hidden;border-radius:12px;background:#fff}
-.google-form-frame iframe{display:block;width:100%;max-width:100%;min-height:1956px;border:0;background:#fff}
+/* HubSpot embedded contact form */
+.hubspot-contact-form{width:100%;min-width:0;overflow:hidden}
+.hubspot-contact-form .hs-form-frame{width:100%;max-width:100%}
 </style>
 </head>
 <body>
@@ -139,8 +138,9 @@
 <a class="contact-row" href="mailto:sellerspilot@gmail.com"><div class="iconbox">✉</div><div><strong>sellerspilot@gmail.com</strong><small>Email your enquiry</small></div></a>
 <div class="contact-row"><div class="iconbox">⌖</div><div><strong>India</strong><small>Remote support for Amazon sellers</small></div></div>
 </div></div>
-<div class="contact-form google-form-embed"><h3>Send an Enquiry</h3><p>Tell us about your Amazon business and the support you are looking for. Complete the form below and your enquiry will be submitted securely through Google Forms.</p>
-<div class="google-form-frame"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc2NMfEhRD3Bw1SD4B88FCllJ9s4nUdRSR_Y4gCzKE63OOayw/viewform?embedded=true" title="Sellers Pilot Contact Form" loading="lazy" width="100%" height="1956" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe></div>
+<div class="contact-form hubspot-contact-form"><h3>Send an Enquiry</h3><p>Tell us about your Amazon business and the support you are looking for.</p>
+<script src="https://js-na2.hsforms.net/forms/embed/248603236.js" defer></script>
+<div class="hs-form-frame" data-region="na2" data-form-id="9d2798d5-d8f8-4444-b89b-ced86b19f41d" data-portal-id="248603236"></div>
 </div></div></section>
 
 <section class="section privacy" id="privacy"><div class="container"><div class="section-head"><span class="eyebrow">Privacy</span><h2>Your Information Matters</h2><p>A brief overview of how enquiry information is handled.</p></div><div class="privacy-box"><p><b>Information you provide:</b> When you contact Sellers Pilot by email, phone or WhatsApp, you may share your name, contact details, business information and project requirements.</p><p><b>How it is used:</b> Information is used to respond to enquiries, discuss requested services, communicate about potential or active work and maintain relevant business records.</p><p><b>Sharing and security:</b> Personal information is not intentionally sold. Information may be handled by the communication providers you choose to use. Reasonable care should be taken when sharing account credentials or confidential business information; never send passwords by email or message.</p><p><b>Your choices:</b> You may contact Sellers Pilot to ask about information you have shared or request correction or deletion where applicable, subject to legitimate record-keeping and legal obligations.</p><p><b>Updates:</b> This summary should be reviewed and expanded to reflect the actual tools, analytics, cookies, forms and data practices used on the live website before publication.</p></div></div></section>
@@ -153,6 +153,7 @@ menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('show
 navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('show');menuBtn.setAttribute('aria-expanded','false');}));
 document.querySelectorAll('.faq-q').forEach(btn=>btn.addEventListener('click',()=>btn.parentElement.classList.toggle('open')));
 document.getElementById('year').textContent=new Date().getFullYear();
+// Contact enquiries are handled by the embedded HubSpot form.
 </script>
   <!-- Start of HubSpot Embed Code -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/248603236.js"></script>
