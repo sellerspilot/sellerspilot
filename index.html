@@ -31,6 +31,11 @@
 .contact-form .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .contact-form label span{color:#b77e00}
 @media(max-width:680px){.contact-form .field-row{grid-template-columns:1fr}}
+
+/* Google Forms embed: responsive within the existing contact card. */
+.google-form-embed{min-width:0;overflow:hidden}
+.google-form-frame{width:100%;max-width:100%;overflow:hidden;border-radius:12px;background:#fff}
+.google-form-frame iframe{display:block;width:100%;max-width:100%;min-height:1956px;border:0;background:#fff}
 </style>
 </head>
 <body>
@@ -134,18 +139,9 @@
 <a class="contact-row" href="mailto:sellerspilot@gmail.com"><div class="iconbox">✉</div><div><strong>sellerspilot@gmail.com</strong><small>Email your enquiry</small></div></a>
 <div class="contact-row"><div class="iconbox">⌖</div><div><strong>India</strong><small>Remote support for Amazon sellers</small></div></div>
 </div></div>
-<form class="contact-form" id="contactForm"><h3>Send an Enquiry</h3><p>Tell us about your Amazon business and the support you are looking for. Your email address will be added in CC.</p>
-<div class="field"><label for="fullName">Full Name <span aria-hidden="true">*</span></label><input id="fullName" name="fullName" autocomplete="name" required placeholder="Enter your full name"></div>
-<div class="field"><label for="businessEmail">Business Email <span aria-hidden="true">*</span></label><input id="businessEmail" name="businessEmail" type="email" autocomplete="email" required placeholder="you@company.com"></div>
-<div class="field"><label for="whatsapp">WhatsApp Number <span aria-hidden="true">*</span></label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" required placeholder="Include country code, e.g. +91 98765 43210"></div>
-<div class="field"><label for="brandName">Company Name / Brand Name</label><input id="brandName" name="brandName" autocomplete="organization" placeholder="Enter your company or brand name"></div>
-<div class="field"><label for="service">Which Amazon service do you need? <span aria-hidden="true">*</span></label><select id="service" name="service" required><option value="" selected disabled>Select a service</option><option>Amazon Marketplace Consultancy</option><option>Amazon Cataloguing & Listing Optimization</option><option>Amazon Advertising & PPC Management</option><option>A+ Content & Brand Store Design</option><option>Amazon Operations Management</option><option>Multiple Services</option><option>Not Sure – Need Guidance</option></select></div>
-<div class="field"><label for="sellerStatus">Are you currently an Amazon seller? <span aria-hidden="true">*</span></label><select id="sellerStatus" name="sellerStatus" required><option value="" selected disabled>Select your seller status</option><option>Existing Amazon Seller</option><option>New Seller</option><option>Planning to Start</option></select></div>
-<div class="field"><label for="marketplace">Which Amazon marketplace are you targeting?</label><select id="marketplace" name="marketplace"><option value="" selected>Select marketplace</option><option>India</option><option>United States</option><option>United Kingdom</option><option>United Arab Emirates</option><option>Canada</option><option>Australia</option><option>Germany</option><option>France</option><option>Italy</option><option>Spain</option><option>Japan</option><option>Saudi Arabia</option><option>Mexico</option><option>Singapore</option><option>Other / Multiple Marketplaces</option></select></div>
-<div class="field"><label for="category">Product Category</label><select id="category" name="category"><option value="" selected>Select your product category</option><option>Amazon Devices & Accessories</option><option>Appliances</option><option>Arts, Crafts & Sewing</option><option>Automotive</option><option>Baby Products</option><option>Beauty & Personal Care</option><option>Books</option><option>Clothing, Shoes & Accessories</option><option>Computers & Accessories</option><option>Electronics</option><option>Grocery & Gourmet Food</option><option>Health & Household</option><option>Home & Kitchen</option><option>Industrial & Scientific</option><option>Jewellery</option><option>Kitchen & Dining</option><option>Luggage & Travel Accessories</option><option>Musical Instruments</option><option>Office Products</option><option>Pet Supplies</option><option>Sports & Outdoors</option><option>Tools & Home Improvement</option><option>Toys & Games</option><option>Video Games</option><option>Watches</option><option>Other / Multiple Categories</option></select></div>
-<div class="field"><label for="message">Tell Us About Your Requirements <span aria-hidden="true">*</span></label><textarea id="message" name="message" required placeholder="Tell us about your products, current challenges, goals and the support you need..."></textarea></div>
-<button class="btn btn-primary" type="submit">Submit Enquiry&nbsp; →</button><p class="form-note">When you submit this form, your email application will open with your enquiry details prepared to send to Sellers Pilot. No CRM connection is used.</p>
-</form></div></section>
+<div class="contact-form google-form-embed"><h3>Send an Enquiry</h3><p>Tell us about your Amazon business and the support you are looking for. Complete the form below and your enquiry will be submitted securely through Google Forms.</p>
+<div class="google-form-frame"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc2NMfEhRD3Bw1SD4B88FCllJ9s4nUdRSR_Y4gCzKE63OOayw/viewform?embedded=true" title="Sellers Pilot Contact Form" loading="lazy" width="100%" height="1956" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe></div>
+</div></div></section>
 
 <section class="section privacy" id="privacy"><div class="container"><div class="section-head"><span class="eyebrow">Privacy</span><h2>Your Information Matters</h2><p>A brief overview of how enquiry information is handled.</p></div><div class="privacy-box"><p><b>Information you provide:</b> When you contact Sellers Pilot by email, phone or WhatsApp, you may share your name, contact details, business information and project requirements.</p><p><b>How it is used:</b> Information is used to respond to enquiries, discuss requested services, communicate about potential or active work and maintain relevant business records.</p><p><b>Sharing and security:</b> Personal information is not intentionally sold. Information may be handled by the communication providers you choose to use. Reasonable care should be taken when sharing account credentials or confidential business information; never send passwords by email or message.</p><p><b>Your choices:</b> You may contact Sellers Pilot to ask about information you have shared or request correction or deletion where applicable, subject to legitimate record-keeping and legal obligations.</p><p><b>Updates:</b> This summary should be reviewed and expanded to reflect the actual tools, analytics, cookies, forms and data practices used on the live website before publication.</p></div></div></section>
 </main>
@@ -157,6 +153,8 @@ menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('show
 navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('show');menuBtn.setAttribute('aria-expanded','false');}));
 document.querySelectorAll('.faq-q').forEach(btn=>btn.addEventListener('click',()=>btn.parentElement.classList.toggle('open')));
 document.getElementById('year').textContent=new Date().getFullYear();
-document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;const value=id=>document.getElementById(id).value.trim();const subject=encodeURIComponent('Sellers Pilot Website Enquiry - '+value('service'));const body=encodeURIComponent('SELLERS PILOT WEBSITE ENQUIRY\n\nFull Name: '+value('fullName')+'\nBusiness Email: '+value('businessEmail')+'\nWhatsApp Number: '+value('whatsapp')+'\nCompany / Brand Name: '+(value('brandName')||'Not provided')+'\nAmazon Service Required: '+value('service')+'\nSeller Status: '+value('sellerStatus')+'\nAmazon Marketplace: '+(value('marketplace')||'Not specified')+'\nProduct Category: '+(value('category')||'Not specified')+'\n\nRequirements / Message:\n'+value('message'));const customerCopy=encodeURIComponent(value('businessEmail'));window.location.href='mailto:sellerspilot@gmail.com?cc='+customerCopy+'&subject='+subject+'&body='+body;});
 </script>
+  <!-- Start of HubSpot Embed Code -->
+<script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/248603236.js"></script>
+<!-- End of HubSpot Embed Code -->
 </body></html>
